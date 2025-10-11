@@ -1,17 +1,13 @@
 from django.db import models
 
-
-class Book(models.Model):
-    name = models.CharField(max_length=200)
-    author = models.CharField(max_length=50)
-    desription = models.TextField(null=True, blank=True)
-    price = models.DecimalField(max_digits=7, decimal_places=2)
-    year = models.IntegerField(null=True, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateField(auto_now=True)
+class Students(models.Model):
+    name = models.CharField(max_length=50)
+    age = models.IntegerField(null=False)
+    course = models.IntegerField(null=False)
+    group = models.IntegerField(null=False)
+    university = models.CharField(max_length=100)
     
-    
-    def __str__(self):
-        return f"{self.name}, {self.author}"
-    
-    
+def create_students():
+    Students.objects.create(name='Ali', age=18, course=1, group=101, university='TATU')
+    Students.objects.create(name='Vali', age=19, course=2, group=102, university='SamDU')
+    Students.objects.create(name='Soli', age=20, course=3, group=103, university='NamDU')
